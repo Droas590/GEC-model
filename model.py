@@ -1,3 +1,4 @@
+import time
 import torch
 from transformers import T5ForConditionalGeneration, T5Tokenizer
 import os
@@ -55,6 +56,7 @@ with open(input_file) as f:
     sentences = [line.strip() for line in f if line.strip()]
 
 print(f"Processing {len(sentences)} sentences...")
+start = time.time()
 corrected_sentences = batch_correct(sentences)
 
 
@@ -62,3 +64,6 @@ with open("output.txt", "w") as f:
     f.write("\n".join(corrected_sentences))
 
 print("Completed grammar correction.")
+end = time.time()
+
+print(f"Time taken: {end - start:.2f} seconds")
